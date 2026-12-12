@@ -2,7 +2,9 @@
 
 > 🇹🇷 **Türkçe:** Bu sayfanın Türkçesi en altta, [buraya tıklayıp](#turkce) **Türkçe** bölümünü açın.
 
-Hands-on notes, scripts and benchmarks from my work with the **T3 Gemstone O1** single-board computer (TI AM67A), on the way to combining **embedded systems**, **computer vision** and **control** on drones.
+Hands-on notes, scripts and benchmarks from getting to know the **T3 Gemstone O1** single-board computer (TI AM67A): bring-up, peripherals, the AI accelerator and the real-time cores.
+
+This repo is my **board lab**. My own projects that build on it (vision-based tracking, drone modules) live in **separate repositories** and are linked here as they are published.
 
 <p align="center">
   <img src="images/board-angled.jpg" width="640" alt="T3 Gemstone O1 development board">
@@ -43,8 +45,9 @@ All 283 of 283 network nodes were offloaded to the accelerator. For the same mod
 | [`docs/01-flashing-emmc.md`](docs/01-flashing-emmc.md) | Writing the OS to eMMC over USB DFU, boot-switch (SW2/SW3) settings with photos |
 | [`docs/02-connectivity-and-power.md`](docs/02-connectivity-and-power.md) | USB gadget, Ethernet, Wi-Fi (`nmcli`), serial console, powering the board |
 | [`docs/03-edge-ai-setup.md`](docs/03-edge-ai-setup.md) | Installing the Edge AI stack and checking that the accelerators are up |
+| [`docs/04-command-reference.md`](docs/04-command-reference.md) | Every PowerShell and board command I used, in one place |
 | [`benchmarks/`](benchmarks/) | Inference benchmark script and results |
-| [`projects/`](projects/) | Upcoming projects (roadmap below) |
+| [`projects/`](projects/) | Board experiments, one folder each (roadmap below) |
 | [`images/`](images/) | My own photos of the board and boot switches, Gem Imager screenshots |
 
 ## Setup at a glance
@@ -58,12 +61,14 @@ All 283 of 283 network nodes were offloaded to the accelerator. For the same mod
 
 - [x] Flash the OS to eMMC, bring up USB / Ethernet / Wi-Fi
 - [x] Install the Edge AI stack and benchmark the accelerator
-- [ ] Read the on-board IMU over I2C, sensor fusion (complementary filter → EKF)
+- [ ] Read the on-board IMU and barometer over I2C
+- [ ] GPIO and PWM from Linux (LED, servo)
 - [ ] Camera bring-up (IMX219), live object detection with GStreamer
-- [ ] Train and compile a custom YOLOX model for the accelerator
-- [ ] Real-time code on the R5F core, Linux ↔ R5F messaging over RPMsg
-- [ ] PID control of a pan-tilt gimbal, then a vision-based object tracker
-- [ ] ArduPilot SITL and MAVLink integration
+- [ ] Compile a custom YOLOX model for TIDL 11.0 and run it on the accelerator
+- [ ] Real-time code on the free R5F core, Linux ↔ R5F messaging over RPMsg
+- [ ] CAN bus on the on-board interface
+
+Bigger projects built on these skills (vision-based object tracker, drone vision module) get their own repositories.
 
 ## Author
 
@@ -83,7 +88,9 @@ Code and documentation in this repository are released under the [MIT License](L
 
 ## T3 Gemstone Lab
 
-**T3 Gemstone O1** tek kartlı bilgisayarı (TI AM67A) üzerindeki uygulamalı notlarım, scriptlerim ve hız testlerim. Hedefim **gömülü sistemleri**, **görüntü işlemeyi** ve **kontrol sistemlerini** drone uygulamalarında birleştirmek.
+**T3 Gemstone O1** tek kartlı bilgisayarını (TI AM67A) tanırken tuttuğum uygulamalı notlar, scriptler ve hız testleri: kurulum, çevre birimleri, yapay zekâ hızlandırıcısı ve gerçek zamanlı çekirdekler.
+
+Bu repo benim **kart laboratuvarım**. Bunun üzerine kurduğum kendi projelerim (görüntü tabanlı takip, drone modülleri) **ayrı repolarda** duruyor, yayınladıkça buraya linklerini ekliyorum.
 
 <p align="center">
   <img src="images/board-angled.jpg" width="640" alt="T3 Gemstone O1 geliştirme kartı">
@@ -124,8 +131,9 @@ Ağın 283 düğümünün 283'ü de hızlandırıcıya aktarıldı. Aynı modeld
 | [`docs/01-flashing-emmc.md`](docs/01-flashing-emmc.md) | İşletim sistemini USB DFU ile eMMC'ye yazma, fotoğraflı boot anahtarı (SW2/SW3) ayarları |
 | [`docs/02-connectivity-and-power.md`](docs/02-connectivity-and-power.md) | USB gadget, Ethernet, Wi-Fi (`nmcli`), seri konsol, kartın beslenmesi |
 | [`docs/03-edge-ai-setup.md`](docs/03-edge-ai-setup.md) | Edge AI paketinin kurulumu ve hızlandırıcıların çalıştığının kontrolü |
+| [`docs/04-command-reference.md`](docs/04-command-reference.md) | Kullandığım bütün PowerShell ve kart komutları, tek yerde |
 | [`benchmarks/`](benchmarks/) | Çıkarım hız testi scripti ve sonuçlar |
-| [`projects/`](projects/) | Sıradaki projeler (aşağıdaki yol haritası) |
+| [`projects/`](projects/) | Kart deneyleri, her biri kendi klasöründe (aşağıdaki yol haritası) |
 | [`images/`](images/) | Kartın ve önyükleme anahtarlarının kendi çektiğim fotoğrafları, Gem Imager ekran görüntüleri |
 
 ### Kısaca kurulum
@@ -139,12 +147,14 @@ Ağın 283 düğümünün 283'ü de hızlandırıcıya aktarıldı. Aynı modeld
 
 - [x] İşletim sistemini eMMC'ye yazmak, USB / Ethernet / Wi-Fi bağlantılarını kurmak
 - [x] Edge AI paketini kurmak ve hızlandırıcının hız testini yapmak
-- [ ] Kart üstündeki IMU'yu I2C ile okumak, sensör füzyonu (tamamlayıcı filtre → EKF)
+- [ ] Kart üstündeki IMU'yu ve barometreyi I2C ile okumak
+- [ ] Linux'tan GPIO ve PWM kullanmak (LED, servo)
 - [ ] Kamerayı (IMX219) çalıştırmak, GStreamer ile canlı nesne tespiti
-- [ ] Kendi YOLOX modelimi eğitip hızlandırıcı için derlemek
-- [ ] R5F çekirdeğinde gerçek zamanlı kod, Linux ↔ R5F arasında RPMsg ile haberleşme
-- [ ] Pan-tilt gimbal'in PID kontrolü, ardından görüntü tabanlı nesne takipçisi
-- [ ] ArduPilot SITL ve MAVLink entegrasyonu
+- [ ] Kendi YOLOX modelimi TIDL 11.0 için derleyip hızlandırıcıda çalıştırmak
+- [ ] Boştaki R5F çekirdeğinde gerçek zamanlı kod, Linux ↔ R5F arasında RPMsg ile haberleşme
+- [ ] Kart üstündeki arayüzle CAN haberleşmesi
+
+Bu becerilerin üzerine kurulan büyük projeler (görüntü tabanlı nesne takipçisi, drone görüntü işleme modülü) kendi repolarında yer alacak.
 
 ### Yazar
 

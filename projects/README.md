@@ -1,15 +1,14 @@
-# Projects · Projeler
+# Board experiments · Kart deneyleri
 
-Planned work, in order. Each project will get its own folder with code, wiring and results.
+Small, focused experiments for getting to know the T3 Gemstone O1. Each one gets its own folder here with code, wiring and results. Bigger projects that build on them get their own repositories.
 
-Sırasıyla planlanan çalışmalar. Her proje; kodu, bağlantı şeması ve sonuçlarıyla birlikte kendi klasörüne sahip olacak.
+T3 Gemstone O1'i tanımak için küçük, odaklı deneyler. Her biri kodu, bağlantı şeması ve sonuçlarıyla burada kendi klasörüne sahip olacak. Bunların üzerine kurulan büyük projeler ise kendi repolarında yer alacak.
 
-| # | Project | Proje | Status · Durum |
+| # | Experiment | Deney | Status · Durum |
 |---|---|---|---|
-| 1 | Read the on-board ICM-20948 IMU and BMP390 over I2C, complementary filter and EKF | Kart üstündeki ICM-20948 IMU ve BMP390'ı I2C ile okumak, tamamlayıcı filtre ve EKF | Planned · Planlandı |
-| 2 | IMX219 camera bring-up, live object detection with GStreamer | IMX219 kamerayı çalıştırmak, GStreamer ile canlı nesne tespiti | Waiting for camera · Kamera bekleniyor |
-| 3 | Train a custom YOLOX model, compile it for TIDL 11.0, measure FPS on the board | Kendi YOLOX modelimi eğitmek, TIDL 11.0 için derlemek, kartta FPS ölçmek | Planned · Planlandı |
-| 4 | Real-time firmware on the free R5F core, Linux ↔ R5F messaging over RPMsg | Boştaki R5F çekirdeğinde gerçek zamanlı yazılım, Linux ↔ R5F arasında RPMsg ile haberleşme | Planned · Planlandı |
-| 5 | PID control of a pan-tilt gimbal (servos, PWM) | Pan-tilt gimbal'in PID kontrolü (servolar, PWM) | Planned · Planlandı |
-| 6 | Vision-based object tracker: detection → PID → gimbal | Görüntü tabanlı nesne takipçisi: tespit → PID → gimbal | Planned · Planlandı |
-| 7 | ArduPilot SITL, MAVLink link from the board to a flight controller | ArduPilot SITL, karttan uçuş kontrolcüsüne MAVLink bağlantısı | Planned · Planlandı |
+| 01 | Read the on-board ICM-20948 IMU and BMP390 barometer over I2C | Kart üstündeki ICM-20948 IMU'yu ve BMP390 barometreyi I2C ile okumak | Planned · Planlandı |
+| 02 | GPIO and PWM from Linux: blink an LED, drive a servo | Linux'tan GPIO ve PWM: LED yakıp söndürmek, servo sürmek | Planned · Planlandı |
+| 03 | IMX219 camera bring-up, live object detection with GStreamer | IMX219 kamerayı çalıştırmak, GStreamer ile canlı nesne tespiti | Waiting for camera · Kamera bekleniyor |
+| 04 | Compile a custom YOLOX model for TIDL 11.0, measure FPS on the board | Kendi YOLOX modelimi TIDL 11.0 için derlemek, kartta FPS ölçmek | Planned · Planlandı |
+| 05 | Real-time firmware on the free R5F core, Linux ↔ R5F messaging over RPMsg | Boştaki R5F çekirdeğinde gerçek zamanlı yazılım, Linux ↔ R5F arasında RPMsg ile haberleşme | Planned · Planlandı |
+| 06 | CAN bus on the on-board interface (J26) | Kart üstündeki arayüzle (J26) CAN haberleşmesi | Planned · Planlandı |
